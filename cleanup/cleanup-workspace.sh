@@ -7,10 +7,10 @@ DRY="${CLEANUP_DRY_RUN:-false}"
 [ "${1:-}" = "--dry-run" ] && DRY=true
 WS="${GITHUB_WORKSPACE:-}"
 RT="${RUNNER_TEMP:-}"
-RUNNER_WORK_MARK="/actions-runner-infortts/_work/"
+RUNNER_WORK_MARK="/_work/"
 NAMES=(node_modules dist build .next .wrangler .turbo target Pods DerivedData .gradle .dart_tool .pnpm-store coverage)
 # Never descend into or remove these even if matched by name
-DENY_PREFIXES=(/Users/admin/dev /Users/admin/Documents /Users/admin/Library)
+DENY_PREFIXES=("${HOME:-/nonexistent}/dev" "${HOME:-/nonexistent}/Documents" "${HOME:-/nonexistent}/Library")
 
 used_kb() { df -k / | awk 'NR==2{print $3}'; }
 avail() { df -h / | awk 'NR==2{print $4}'; }
