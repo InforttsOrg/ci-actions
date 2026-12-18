@@ -1,0 +1,21 @@
+name: Cleanup job workspace
+description: Remove build outputs, job temp files and the job's own docker leftovers from a self-hosted runner workspace. Safe to run repeatedly; never fails the job.
+inputs:
+  docker:
+    description: Remove containers/images labelled ci-job=<run id> (only if docker is installed)
+    default: "false"
+  extra-paths:
+    description: Extra space-separated paths relative to the workspace to remove
+    default: ""
+  dry-run:
+    description: Only print what would be removed
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CLEANUP_DOCKER: ${{ inputs.docker }}
+        CLEANUP_EXTRA: ${{ inputs.extra-paths }}
+        CLEANUP_DRY_RUN: ${{ inputs.dry-run }}
+      run: bash "${{ github.action_path }}/cleanup-workspace.sh"
